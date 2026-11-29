@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "0.1",
+  "currency": "EUR",
+  "season": { "name": "2025", "startDate": "2024-10-01", "endDate": "2025-09-30" },
+  "fields": [
+    {
+      "id": "field-north",
+      "name": "North",
+      "parcelName": "Parcel 1203/4",
+      "areaHa": "10.0000",
+      "crop": { "name": "Winter wheat", "eppoCode": "TRZAW" },
+      "geometry": null,
+      "costs": {
+        "work": "1200.00",
+        "machines": "2600.00",
+        "fuel": "1100.00",
+        "materials": "4300.00",
+        "general": "800.00",
+        "travel": "0.00",
+        "total": "10000.00"
+      },
+      "harvested": { "quantity": "62000.000", "unit": "kg" },
+      "revenue": "13640.00"
+    },
+    {
+      "id": "field-south",
+      "name": "South",
+      "parcelName": "Parcel 1210",
+      "areaHa": "8.0000",
+      "crop": { "name": "Maize", "eppoCode": "ZEAMX" },
+      "geometry": null,
+      "costs": {
+        "work": "900.00",
+        "machines": "2500.00",
+        "fuel": "1200.00",
+        "materials": "4200.00",
+        "general": "800.00",
+        "travel": "0.00",
+        "total": "9600.00"
+      },
+      "harvested": { "quantity": "72000.000", "unit": "kg" },
+      "revenue": "14400.00"
+    }
+  ],
+  "prices": [
+    { "crop": { "name": "Winter wheat", "eppoCode": "TRZAW" }, "unit": "kg", "price": "0.22" },
+    { "crop": { "name": "Maize", "eppoCode": "ZEAMX" }, "unit": "kg", "price": "0.20" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Djura25/farmfax-open/schema/yield-forecast.schema.json",
+  "title": "Yield forecast per field",
+  "description": "Expected yield of a crop on a field, with a low and a high bound (e.g. the 10th and 90th percentile of a model such as NOSTRADAMUS M2), and optionally the prices to expect.",
+  "type": "object",
+  "required": ["schemaVersion", "unit", "forecasts"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "source": { "description": "Where the forecast comes from.", "type": "string" },
+    "unit": { "description": "Unit of every yield per hectare below.", "enum": ["kg", "l", "pcs"] },
+    "forecasts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fieldId", "crop", "yieldPerHa"],
+        "additionalProperties": false,
+        "properties": {
+          "fieldId": { "type": "string", "minLength": 1 },
+          "crop": { "$ref": "farm-season.schema.json#/$defs/crop" },
+          "yieldPerHa": {
+            "type": "object",
+            "required": ["low", "expected", "high"],
+            "additionalProperties": false,
+            "properties": {
+              "low": { "$ref": "farm-season.schema.json#/$defs/decimal" },
+              "expected": { "$ref": "farm-season.schema.json#/$defs/decimal" },
+              "high": { "$ref": "farm-season.schema.json#/$defs/decimal" }
+            }
+          }
+        }
+      }
+    },
+    "prices": {
+      "description": "Prices to expect; they replace the season's average prices of the same crop and unit.",
+      "type": "array",
+      "items": { "$ref": "farm-season.schema.json#/$defs/price" }
+    }
+  }
+}

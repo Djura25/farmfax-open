@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farm-economics-cube"
+version = "0.1.0"
+description = "Field-level farm economics on top of yield forecasts: expected margin, break-even yield and crop ranking."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+farm-economics = "farm_economics.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "0.1",
+  "source": "example values (a NOSTRADAMUS M2 export would go here)",
+  "unit": "kg",
+  "forecasts": [
+    {
+      "fieldId": "field-north",
+      "crop": { "name": "Winter wheat", "eppoCode": "TRZAW" },
+      "yieldPerHa": { "low": "4800", "expected": "6000", "high": "7000" }
+    },
+    {
+      "fieldId": "field-north",
+      "crop": { "name": "Maize", "eppoCode": "ZEAMX" },
+      "yieldPerHa": { "low": "6000", "expected": "9500", "high": "11500" }
+    },
+    {
+      "fieldId": "field-south",
+      "crop": { "name": "Maize", "eppoCode": "ZEAMX" },
+      "yieldPerHa": { "low": "7000", "expected": "9000", "high": "10500" }
+    },
+    {
+      "fieldId": "field-south",
+      "crop": { "name": "Sunflower", "eppoCode": "HELAN" },
+      "yieldPerHa": { "low": "2600", "expected": "3200", "high": "3600" }
+    }
+  ]
+}

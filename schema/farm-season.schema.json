@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Djura25/farmfax-open/schema/farm-season.schema.json",
+  "title": "Farm season economics",
+  "description": "What a farm spent and harvested on each field in one season. Any farm management system can produce it; amounts and quantities are decimal strings so no precision is lost.",
+  "type": "object",
+  "required": ["schemaVersion", "currency", "season", "fields"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "currency": {
+      "description": "ISO 4217 code; every amount in the document is in it.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "season": {
+      "type": "object",
+      "required": ["name", "startDate", "endDate"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/field" }
+    },
+    "prices": {
+      "description": "Average sale price of a crop's produce in the season, per unit.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/price" }
+    }
+  },
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?\\d+(\\.\\d+)?$"
+    },
+    "crop": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "eppoCode": {
+          "description": "EPPO code of the crop (e.g. TRZAX for wheat); the key that matches forecasts and prices.",
+          "type": ["string", "null"],
+          "pattern": "^[A-Z0-9]{5,6}$"
+        }
+      }
+    },
+    "unit": { "enum": ["kg", "l", "pcs"] },
+    "costs": {
+      "description": "The field's share of the season's costs by component; total is their sum.",
+      "type": "object",
+      "required": ["work", "machines", "fuel", "materials", "general", "travel", "total"],
+      "additionalProperties": false,
+      "properties": {
+        "work": { "$ref": "#/$defs/decimal" },
+        "machines": { "$ref": "#/$defs/decimal" },
+        "fuel": { "$ref": "#/$defs/decimal" },
+        "materials": { "$ref": "#/$defs/decimal" },
+        "general": { "$ref": "#/$defs/decimal" },
+        "travel": { "$ref": "#/$defs/decimal" },
+        "total": { "$ref": "#/$defs/decimal" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["id", "name", "areaHa", "crop", "costs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "parcelName": { "type": ["string", "null"] },
+        "areaHa": { "$ref": "#/$defs/decimal" },
+        "crop": { "$ref": "#/$defs/crop" },
+        "geometry": {
+          "description": "GeoJSON Polygon or MultiPolygon in WGS 84 [lng, lat]; null when not drawn.",
+          "type": ["object", "null"]
+        },
+        "costs": { "$ref": "#/$defs/costs" },
+        "harvested": {
+          "type": ["object", "null"],
+          "required": ["quantity", "unit"],
+          "additionalProperties": false,
+          "properties": {
+            "quantity": { "$ref": "#/$defs/decimal" },
+            "unit": { "$ref": "#/$defs/unit" }
+          }
+        },
+        "revenue": { "$ref": "#/$defs/decimal" }
+      }
+    },
+    "price": {
+      "type": "object",
+      "required": ["crop", "unit", "price"],
+      "additionalProperties": false,
+      "properties": {
+        "crop": { "$ref": "#/$defs/crop" },
+        "unit": { "$ref": "#/$defs/unit" },
+        "price": { "$ref": "#/$defs/decimal" }
+      }
+    }
+  }
+}
