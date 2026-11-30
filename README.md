@@ -41,9 +41,9 @@ result = field_outlook(parse_farm_season(season_json), parse_yield_forecast(fore
 ## Forecasts from an Open Data Cube
 
 **Status: experimental.** The adapter is tested only on in-memory rasters shaped like the
-output of `datacube.Datacube.load` (see [Tests](#tests)). It has not yet been run against a
-real Open Data Cube, and the `cube-forecast` command has not been run with the `datacube`
-library. `outlook` and `rank` do not depend on it.
+output of `datacube.Datacube.load` (see [Tests](#tests)). Neither it nor the `cube-forecast`
+command has been run against a real Open Data Cube product yet. `outlook` and `rank` do not
+depend on it.
 
 `cube-forecast` is meant to read a yield forecast product from an Open Data Cube (such as the
 NOSTRADAMUS M2 crop suitability and yield module) and write the yield-forecast document for
@@ -89,6 +89,12 @@ without them:
 ```bash
 pip install numpy xarray rioxarray
 PYTHONPATH=src python -m unittest discover -s tests
+```
+
+The Cube-in-a-Box image has these libraries:
+
+```bash
+docker run --rm -v "$PWD:/work" -w /work -e PYTHONPATH=src   ghcr.io/livingearthlab/cube-in-a-box:20260709 python -m unittest discover -s tests
 ```
 
 ## Licence
