@@ -40,11 +40,15 @@ result = field_outlook(parse_farm_season(season_json), parse_yield_forecast(fore
 
 ## Forecasts from an Open Data Cube
 
-`cube-forecast` reads a yield forecast product from an Open Data Cube (such as the
-NOSTRADAMUS M2 crop suitability and yield module) and writes the yield-forecast document for
-the fields of a season that have an outline. It needs `datacube`, `numpy` and `rioxarray`;
-run it in the Cube-in-a-Box environment (`ghcr.io/livingearthlab/cube-in-a-box`), where they
-are installed and the cube is configured.
+**Status: experimental.** The adapter is tested only on in-memory rasters shaped like the
+output of `datacube.Datacube.load` (see [Tests](#tests)). It has not yet been run against a
+real Open Data Cube, and the `cube-forecast` command has not been run with the `datacube`
+library. `outlook` and `rank` do not depend on it.
+
+`cube-forecast` is meant to read a yield forecast product from an Open Data Cube (such as the
+NOSTRADAMUS M2 crop suitability and yield module) and write the yield-forecast document for
+the fields of a season that have an outline. It needs `datacube`, `numpy` and `rioxarray`,
+as in the Cube-in-a-Box environment (`ghcr.io/livingearthlab/cube-in-a-box`).
 
 ```bash
 farm-economics cube-forecast --season season.json --product <product>   --band-expected <band> [--band-low <band> --band-high <band>]   --time 2026 [--scale 1000] [--crop-name Maize --crop-eppo ZEAMX] > forecast.json
@@ -78,11 +82,13 @@ See [`examples/`](examples/).
 PYTHONPATH=src python -m unittest discover -s tests
 ```
 
-The cube adapter's tests need numpy, xarray and rioxarray and are skipped without them; in
-Cube-in-a-Box:
+21 tests: 13 cover `outlook`, `rank` and the command line and run anywhere. The other 8 cover
+the cube adapter on in-memory rasters; they need numpy, xarray and rioxarray and are skipped
+without them:
 
 ```bash
-docker run --rm -v "$PWD:/work" -w /work -e PYTHONPATH=src   ghcr.io/livingearthlab/cube-in-a-box:20260709 python -m unittest discover -s tests
+pip install numpy xarray rioxarray
+PYTHONPATH=src python -m unittest discover -s tests
 ```
 
 ## Licence
